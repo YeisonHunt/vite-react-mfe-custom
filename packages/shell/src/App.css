@@ -1,0 +1,100 @@
+.shell-app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.shell-nav {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  flex-shrink: 0;
+}
+
+.nav-content {
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.nav-content h1 {
+  margin: 0 0 5px 0;
+  font-size: 28px;
+}
+
+.subtitle {
+  margin: 0;
+  opacity: 0.9;
+  font-size: 16px;
+}
+
+.shell-content-split {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.microfrontend-panel {
+  display: flex;
+  flex-direction: column;
+  border-right: 2px solid #ddd;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.microfrontend-panel:last-child {
+  border-right: none;
+}
+
+.panel-header {
+  background: #f5f5f5;
+  padding: 12px 20px;
+  font-weight: 600;
+  font-size: 16px;
+  border-bottom: 2px solid #ddd;
+  text-align: center;
+  color: #333;
+  flex-shrink: 0;
+}
+
+.microfrontend-iframe {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: white;
+  min-height: 0;
+}
+
+.shell-footer {
+  background: #333;
+  color: white;
+  padding: 15px 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.shell-footer p {
+  margin: 0;
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .shell-content-split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+  
+  .microfrontend-panel {
+    border-right: none;
+    border-bottom: 2px solid #ddd;
+  }
+  
+  .microfrontend-panel:last-child {
+    border-bottom: none;
+  }
+}

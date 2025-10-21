@@ -1,0 +1,17 @@
+{
+  "name": "microfrontend-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && npm install --prefix packages/shell && npm install --prefix packages/visitor && npm install --prefix packages/admin",
+    "dev": "concurrently \"npm run dev --prefix packages/visitor\" \"npm run dev --prefix packages/admin\" \"npm run dev --prefix packages/shell\"",
+    "dev:visitor": "npm run dev --prefix packages/visitor",
+    "dev:admin": "npm run dev --prefix packages/admin",
+    "dev:shell": "npm run dev --prefix packages/shell",
+    "build": "npm run build --prefix packages/visitor && npm run build --prefix packages/admin && npm run build --prefix packages/shell",
+    "preview": "npm run preview --prefix packages/shell"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
